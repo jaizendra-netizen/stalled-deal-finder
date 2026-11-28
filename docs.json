@@ -1,0 +1,10 @@
+{
+  "name": "stalled-deal-finder",
+  "description": "Ruby CLI and library: list open deals that sat in a stage longer than your per-stage day limit, biggest first, MIT",
+  "sidebar": [
+    {
+      "title": "Overview",
+      "href": "/"
+    }
+  ]
+}
