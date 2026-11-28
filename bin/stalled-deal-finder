@@ -1,0 +1,30 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+require_relative '../lib/stalled_deal_finder'
+
+args = ARGV.dup
+if args.empty? || args.include?('-h') || args.include?('--help')
+  warn "usage: stalled-deal-finder deals.csv [--as-of 2026-11-28] [--limits discovery=14,proposal=21] [--default-days 30]\n" \
+       "CSV columns: deal, stage, amount, stage_entered (YYYY-MM-DD). More: https://www.onegtmlab.dev/glossary/sales-pipeline"
+  exit 2
+end
+file = args.shift
+as_of = Date.today
+limits = {}
+default = StalledDealFinder::DEFAULT_LIMIT
+begin
+  until args.empty?
+    flag = args.shift
+    val = args.shift or abort "#{flag} needs a value"
+    case flag
+    when '--as-of' then as_of = Date.iso8601(val)
+    when '--limits' then limits = StalledDealFinder.parse_limits(val)
+    when '--default-days' then default = Integer(val)
+    else abort "unknown option #{flag}"
+    end
+  end
+  print StalledDealFinder.render(StalledDealFinder.from_csv(File.read(file), as_of, limits, default: default))
+rescue ArgumentError, Date::Error, Errno::ENOENT => e
+  abort "error: #{e.message}"
+end

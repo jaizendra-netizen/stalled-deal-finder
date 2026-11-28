@@ -1,0 +1,5 @@
+deal,stage,amount,stage_entered
+Acme,discovery,20000,2026-10-01
+Beta,proposal,"50,000",2026-11-10
+Cobalt,proposal,30000,2026-10-20
+Delta,commit,10000,2026-11-20
